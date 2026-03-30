@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio — Consejería de Transición | Sesiones 1:1 Cuando Nadie Más Escucha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #1a1a2e;
+            --midnight-light: #16213e;
+            --sage: #87a878;
+            --sage-dark: #6b8c5c;
+            --warm-sand: #f5f0e6;
+            --mist: #e8e6e1;
+            --amber: #d4a574;
+        }
+        * { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--warm-sand);
+        }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .text-midnight { color: var(--midnight); }
+        .text-sage { color: var(--sage); }
+        .text-amber { color: var(--amber); }
+        .bg-midnight { background-color: var(--midnight); }
+        .bg-sage { background-color: var(--sage); }
+        .bg-warm-sand { background-color: var(--warm-sand); }
+        .bg-mist { background-color: var(--mist); }
+        .border-sage { border-color: var(--sage); }
+        .border-amber { border-color: var(--amber); }
+        .hero-bg {
+            background: linear-gradient(180deg, var(--midnight) 0%, var(--midnight-light) 100%);
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, rgba(135,168,120,0.08) 0%, transparent 50%);
+        }
+        .wave-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f5f0e6' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+        .session-card {
+            background: linear-gradient(145deg, #ffffff 0%, #faf9f7 100%);
+            box-shadow: 0 4px 24px rgba(26,26,46,0.06);
+            border: 1px solid rgba(135,168,120,0.15);
+            transition: all 0.4s ease;
+        }
+        .session-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(135,168,120,0.12);
+        }
+        .input-field {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(135,168,120,0.25);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(135,168,120,0.1);
+            outline: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(135,168,120,0.35);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInUp 0.7s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .social-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            transition: all 0.3s ease;
+        }
+        .social-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 60px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--sage), rgba(135,168,120,0.2));
+        }
+    </style>
+</head>
+<body class="bg-warm-sand">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-midnight/95 backdrop-blur-md border-b border-sage/20">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl text-white tracking-wide">Equilibrio</a>
+            <div class="hidden md:flex gap-8 text-sm">
+                <a href="#como-funciona" class="text-gray-300 hover:text-sage transition-colors">El Proceso</a>
+                <a href="#horarios" class="text-gray-300 hover:text-sage transition-colors">Horarios</a>
+                <a href="#blog" class="text-gray-300 hover:text-sage transition-colors">Reflexiones</a>
+                <a href="#reserva" class="text-gray-300 hover:text-sage transition-colors">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex flex-col items-center justify-center relative pt-20 pb-32">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="fade-in" style="animation-delay: 0.1s;">
+                <span class="text-sage text-xs tracking-[0.35em] uppercase block mb-4">Consejería de Transición · 100% Virtual</span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight fade-in" style="animation-delay: 0.2s;">
+                Hay noches en las que<br><span class="text-sage italic">solo necesitas hablar</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-8 font-light fade-in" style="animation-delay: 0.3s;">
+                Sesiones 1:1 de consejería en transiciones laborales y personales. Disponibles a las 10pm, 11pm, cuando otros ya han cerrado.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in" style="animation-delay: 0.4s;">
+                <span class="bg-white/10 text-white text-sm px-4 py-2 rounded-full border border-white/20">No es psicoterapia</span>
+                <span class="bg-white/10 text-white text-sm px-4 py-2 rounded-full border border-white/20">Proceso de 8+ semanas</span>
+                <span class="bg-white/10 text-white text-sm px-4 py-2 rounded-full border border-white/20">Seguimiento entre sesiones</span>
+            </div>
+            <div class="fade-in" style="animation-delay: 0.5s;">
+                <a href="#reserva" class="btn-primary inline-block px-10 py-4 text-white rounded-lg font-medium tracking-wide">
+                    Agendar primera sesión
+                </a>
+                <p class="text-gray-400 text-sm mt-4">Primera sesión de diagnóstico: S/ 120</p>
+            </div>
+        </div>
+        <div class="wave-pattern"></div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="py-8 bg-amber/10 border-y border-amber/20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="text-amber-900 text-sm">
+                <strong>Declaración importante:</strong> Equilibrio ofrece servicios de <strong>Consejería de Transición</strong>. No somos centro psicológico ni reemplazamos la terapia. Nuestro enfoque es el acompañamiento estructurado en procesos de cambio, con seguimiento de acciones concretas y herramientas de gestión del cambio.
+            </p>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="py-24 md:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-sage text-sm tracking-[0.2em] uppercase">El Proceso</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-midnight mt-4 mb-4">8 semanas de acompañamiento</h2>
+                <div class="w-16 h-0.5 bg-sage mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+                    Un método estructurado donde el trabajo entre sesiones es tan importante como las sesiones mismas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="session-card rounded-xl p-6">
+                    <div class="text-4xl text-sage mb-4">01</div>
+                    <h3 class="font-serif text-xl text-midnight mb-2">Evaluación</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Primera sesión de diagnóstico: entendemos tu punto de partida, define tu transición y establecemos tu meta de 8 semanas.</p>
+                </div>
+                <div class="session-card rounded-xl p-6">
+                    <div class="text-4xl text-sage mb-4">02</div>
+                    <h3 class="font-serif text-xl text-midnight mb-2">Diseño</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Creación de tu plan personalizado: ejercicios semanales, check-ins asincrónicos y herramientas específicas para tu caso.</p>
+                </div>
+                <div class="session-card rounded-xl p-6">
+                    <div class="text-4xl text-sage mb-4">03</div>
+                    <h3 class="font-serif text-xl text-midnight mb-2">Travesía</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Sesiones semanales 1:1 + seguimiento diario mediante ejercicios breves asistidos por IA que refuerzan el trabajo terapéutico.</p>
+                </div>
+                <div class="session-card rounded-xl p-6">
+                    <div class="text-4xl text-sage mb-4">04</div>
+                    <h3 class="font-serif text-xl text-midnight mb-2">Integración</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Sesión de cierre con revisión completa: qué funcionó, siguientes pasos autónomos, y si es necesario, extensión del programa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horarios -->
+    <section id="horarios" class="py-24 md:py-32 bg-mist">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-sage text-sm tracking-[0.2em] uppercase">Cuándo Nos Encontramos</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-midnight mt-4 mb-6 leading-tight">
+                        Horarios que otros<br><span class="text-sage italic">no cubren</span>
+                    </h2>
+                    <div class="w-16 h-0.5 bg-sage mb-8"></div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Sabemos que la transición no espera a horarios cómodos. Algunas noches son más difíciles que otras.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">🌙</span>
+                            <div>
+                                <p class="font-medium text-midnight">Horario Nocturno</p>
+                                <p class="text-gray-500 text-sm">22:00 — 00:00 (Lun-Vie) · Para las noches que pesan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">🌅</span>
+                            <div>
+                                <p class="font-medium text-midnight">Horario Matutino</p>
+                                <p class="text-gray-500 text-sm">06:00 — 09:00 (Lun-Vie) · Antes de que empiece todo</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">☀️</span>
+                            <div>
+                                <p class="font-medium text-midnight">Horario Extendido Weekend</p>
+                                <p class="text-gray-500 text-sm">Sábados a convenir · Para quienes solo tienen fines de semana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square bg-gradient-to-br from-midnight/5 to-sage/10 rounded-2xl p-8 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">⏰</div>
+                            <p class="font-serif text-2xl text-midnight italic mb-2">"A las 22:47 llega el mensaje</p>
+                            <p class="text-gray-600 mb-4">que nadie más entendería."</p>
+                            <p class="text-sage font-medium">Allí estamos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Social -->
+    <section id="blog" class="py-24 md:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-sage text-sm tracking-[0.2em] uppercase">Reflexiones</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-midnight mt-4 mb-4">Lo compartimos en el camino</h2>
+                <div class="w-16 h-0.5 bg-sage mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+                    Fragmentos de conversaciones, herramientas, y eso que aparece cuando empezamos a prestar atención.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-sage/20 to-amber/20 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">🔄</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-sage/10 text-sage px-2 py-1 rounded">LinkedIn</span>
+                        <span class="text-xs text-gray-400">Mar 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">La transición invisible</h3>
+                    <p class="text-gray-500 text-sm">Cambiar de trabajo es visible. Cambiar de creencia sobre ti mismo, no.</p>
+                </div>
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-midnight/20 to-sage/20 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">🌙</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">Instagram</span>
+                        <span class="text-xs text-gray-400">Mar 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">Por qué a las 11pm</h3>
+                    <p class="text-gray-500 text-sm">Hay conversaciones que solo son posibles cuando el mundo ha cerrado.</p>
+                </div>
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-amber/20 to-sage/20 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">✍️</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded">Substack</span>
+                        <span class="text-xs text-gray-400">Feb 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">El ejercicio de los 3 porqués</h3>
+                    <p class="text-gray-500 text-sm">Una herramienta simple que usamos entre sesiones para excavar.</p>
+                </div>
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-sage/20 to-midnight/20 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">🎧</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">Podcast</span>
+                        <span class="text-xs text-gray-400">Feb 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">Ep. 3: El miedo a lo desconocido</h3>
+                    <p class="text-gray-500 text-sm">Conversación con quien dejó 15 años de corporate para freelance.</p>
+                </div>
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-mist to-sage/20 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">🤝</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">Testimonio</span>
+                        <span class="text-xs text-gray-400">Ene 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">"No sabía que necesitaba esto"</h3>
+                    <p class="text-gray-500 text-sm">C., 34 años, transición de ingeniero a algo que aún no tiene nombre.</p>
+                </div>
+                <div class="social-card rounded-xl p-6">
+                    <div class="aspect-video bg-gradient-to-br from-amber/20 to-mist rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-4xl">💡</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs bg-sage/10 text-sage px-2 py-1 rounded">Herramienta</span>
+                        <span class="text-xs text-gray-400">Ene 2025</span>
+                    </div>
+                    <h3 class="font-medium text-midnight mb-2">Tu mapa de soportes</h3>
+                    <p class="text-gray-500 text-sm">Un ejercicio visual para saber en quién/caído puedes caer.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center gap-2 text-sage hover:text-sage-dark transition-colors">
+                    <span>Ver todas las reflexiones</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Section -->
+    <section id="reserva" class="py-24 md:py-32 bg-midnight relative">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%2387a878\" fill-opacity=\"0.4\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        <div class="max-w-2xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-sage text-sm tracking-[0.3em] uppercase">Primer Paso</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mt-4 mb-4">Cuéntame de ti</h2>
+                <div class="w-16 h-0.5 bg-sage mx-auto"></div>
+                <p class="text-gray-400 mt-6">
+                    La primera sesión es un espacio de diagnóstico: entendemos si somos buena opción para tu proceso, y defines tu siguiente paso.
+                </p>
+            </div>
+
+            <form class="bg-white/95 rounded-2xl p-8 md:p-10 shadow-2xl" id="leadForm">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                        <input type="text" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="Cómo te llaman">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Edad</label>
+                        <input type="number" class="input-field w-full px-4 py-3 rounded-lg" placeholder="30">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="tu@email.com">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">¿En qué tipo de transición estás?</label>
+                    <select required class="input-field w-full px-4 py-3 rounded-lg appearance-none cursor-pointer">
+                        <option value="">Selecciona la opción que más te represente</option>
+                        <option value="laboral">Cambio de trabajo / carrera / emprendimiento</option>
+                        <option value="personal">Transición personal / identidad / rol</option>
+                        <option value="relacion">Cambio en relaciones significativas</option>
+                        <option value="geografico">Mudanza / cambio de ciudad o país</option>
+                        <option value="otra">Otra / Aún no sé definirlo</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">¿Por qué horario te inclinas?</label>
+                    <select required class="input-field w-full px-4 py-3 rounded-lg appearance-none cursor-pointer">
+                        <option value="">Selecciona tu preferencia</option>
+                        <option value="nocturno">Nocturno (22:00-00:00)</option>
+                        <option value="manana">Mañana (06:00-09:00)</option>
+                        <option value="flexible">Flexible / A convenir</option>
+                    </select>
+                </div>
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">¿Qué te trae aquí, en una frase?</label>
+                    <textarea class="input-field w-full px-4 py-3 rounded-lg" rows="3" placeholder="Estoy considerando... / Necesito... / Me pasa que..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-4 text-white rounded-lg font-medium tracking-wide">
+                    Solicitar evaluación
+                </button>
+                <p class="text-xs text-gray-500 text-center mt-4">
+                    Te responderemos en máximo 24 horas. La primera sesión tiene costo de S/ 120. Luego definimos continuidad.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl text-sage">Equilibrio</span>
+                    <p class="text-gray-400 text-sm mt-2">Consejería de Transición · Disponible en horarios que otros no cubren</p>
+                </div>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-sage transition-colors">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-sage transition-colors">LinkedIn</a>
+                    <a href="#" class="text-gray-400 hover:text-sage transition-colors">Substack</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-500 text-xs">
+                    No somos centro psicológico. Ofrecemos consejería especializada, no terapia clínica.
+                    Servicio 100% virtual · Perú · 2025
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por compartir. Revisaré tu caso personalmente y te contactaré en menos de 24 horas con disponibilidad de horarios.\n\n(Simulación: no se recopilaron datos reales)');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
